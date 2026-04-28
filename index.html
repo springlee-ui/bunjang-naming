@@ -12,7 +12,6 @@
   --black: #080808;
   --off-white: #F5F2ED;
   --mid: #6A6760;
-  --dim: rgba(245,242,237,.12);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
@@ -22,8 +21,6 @@ body {
   font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
 }
-
-/* ── NOISE OVERLAY ── */
 body::before {
   content: '';
   position: fixed; inset: 0;
@@ -31,311 +28,463 @@ body::before {
   pointer-events: none; z-index: 0; opacity: .4;
 }
 
-/* ── HERO ── */
-.hero {
-  min-height: 100vh;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  padding: 60px 48px;
+/* ── HEADER ── */
+.page-header {
+  padding: 36px 56px 0;
   position: relative; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center;
 }
-
 .eyebrow {
-  font-size: 10px; font-weight: 500; letter-spacing: .22em;
-  text-transform: uppercase; color: var(--mid);
-  margin-bottom: 48px;
+  font-size: 12px; font-weight: 500; letter-spacing: .18em;
+  text-transform: uppercase; color: rgba(245,242,237,.55);
+}
+.header-badge {
+  font-size: 11px; color: rgba(245,242,237,.45); letter-spacing: .06em;
+  border: 0.5px solid rgba(255,255,255,.15); border-radius: 20px;
+  padding: 5px 14px;
 }
 
-/* ── BUNJANG REVEAL ── */
-.bunjang-wrap {
-  display: flex; gap: 0;
-  cursor: pointer;
-  user-select: none;
-  margin-bottom: 20px;
-}
-.b-letter {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(96px, 18vw, 200px);
-  line-height: .9;
-  letter-spacing: .02em;
-  color: var(--off-white);
-  position: relative;
-  transition: color .25s;
-  padding: 0 2px;
-}
-.b-letter.active { color: var(--pink); }
-.b-letter .tooltip {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
-  background: #1A1A1A;
-  border: 0.5px solid rgba(255,78,142,.35);
-  border-radius: 8px;
-  padding: 8px 12px;
-  white-space: nowrap;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  color: var(--pink);
-  letter-spacing: .04em;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s, transform .2s;
-  z-index: 10;
-}
-.b-letter.active .tooltip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* ── TAGLINE ── */
-.tagline-wrap {
-  height: 28px; overflow: hidden; margin-bottom: 48px;
-}
-.tagline {
-  font-size: 13px; color: rgba(245,242,237,.35);
-  letter-spacing: .06em; text-align: center;
-  transition: opacity .4s;
-}
-.tagline.revealed {
-  color: rgba(245,242,237,.55);
-}
-
-/* ── HINT ── */
-.hint-text {
-  font-size: 10px; color: var(--mid); letter-spacing: .1em;
-  text-transform: uppercase; margin-bottom: 80px;
-  animation: pulse 2.5s ease-in-out infinite;
-}
-@keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:.8} }
-.hint-text.hidden { opacity: 0; pointer-events: none; }
-
-/* ── DIVIDER ── */
-.divider {
-  width: 100%; max-width: 900px;
-  height: 0.5px; background: rgba(255,255,255,.08);
-  margin: 0 auto 60px;
-}
-
-/* ── CANDIDATES SECTION ── */
-.candidates-section {
-  width: 100%;
-  padding: 0 48px 120px;
+/* ── TOP 3 GRID ── */
+.top3-section {
+  padding: 52px 56px 0;
   position: relative; z-index: 1;
 }
-
-.section-label {
-  font-size: 10px; font-weight: 500; letter-spacing: .2em;
-  text-transform: uppercase; color: var(--mid);
-  text-align: center; margin-bottom: 52px;
+.top3-label {
+  font-size: 11px; font-weight: 500; letter-spacing: .18em;
+  text-transform: uppercase; color: rgba(245,242,237,.55);
+  margin-bottom: 24px;
+}
+.top3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
 }
 
-.candidates-list {
-  display: flex; flex-direction: column;
-  gap: 0;
-  max-width: 1000px;
-  margin: 0 auto;
+/* ── TOP CARD ── */
+.top-card {
+  background: #111;
+  border: 0.5px solid rgba(255,255,255,.09);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .25s, transform .2s;
+  position: relative;
 }
+.top-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: rgba(255,255,255,.1);
+  transition: background .25s;
+}
+.top-card:hover { border-color: rgba(255,255,255,.2); transform: translateY(-2px); }
+.top-card:hover::after, .top-card.open::after { background: var(--pink); }
+.top-card.open { border-color: rgba(255,78,142,.3); }
+
+.top-card-header {
+  padding: 28px 28px 24px;
+}
+.tc-num {
+  font-size: 11px; color: rgba(255,255,255,.35);
+  letter-spacing: .12em; margin-bottom: 14px;
+}
+.tc-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 5.5vw, 76px);
+  letter-spacing: .03em;
+  color: var(--off-white);
+  line-height: .95;
+  margin-bottom: 12px;
+  transition: color .2s;
+}
+.top-card:hover .tc-name { color: #fff; }
+.tc-sub {
+  font-size: 12px; color: rgba(245,242,237,.45); font-style: italic; line-height: 1.6;
+}
+.tc-desc {
+  font-size: 13px; color: rgba(245,242,237,.5); line-height: 1.7;
+  padding: 0 28px 24px;
+}
+
+/* EXPAND */
+.top-card-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height .4s cubic-bezier(.4,0,.2,1);
+}
+.top-card-body.open { max-height: 600px; }
+.top-card-body-inner {
+  border-top: 0.5px solid rgba(255,255,255,.07);
+  padding: 20px 28px 24px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.expand-label {
+  font-size: 10px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: rgba(245,242,237,.4); margin-bottom: 6px;
+}
+.expand-item {
+  font-size: 12px; line-height: 1.65;
+  padding-left: 12px; position: relative;
+}
+.expand-item::before {
+  content: ''; position: absolute; left: 0; top: 6px;
+  width: 4px; height: 4px; border-radius: 50%;
+}
+.expand-item.pro { color: rgba(245,242,237,.75); }
+.expand-item.pro::before { background: var(--lime); }
+.expand-item.con { color: rgba(138,134,128,.7); }
+.expand-item.con::before { background: var(--pink); opacity: .6; }
+
+/* ── BUNJANG 특수 카드 ── */
+.bunjang-card { grid-column: span 1; }
+
+/* 두 갈래 분기 */
+.fork-wrap {
+  padding: 0 28px 24px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.fork-divider-label {
+  font-size: 10px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: rgba(245,242,237,.4);
+  margin-bottom: 2px; margin-top: 4px;
+}
+.fork-btn {
+  border: 0.5px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+  position: relative;
+}
+.fork-btn:hover { border-color: rgba(255,78,142,.35); background: rgba(255,78,142,.04); }
+.fork-btn.active { border-color: rgba(255,78,142,.5); background: rgba(255,78,142,.07); }
+.fork-btn-title {
+  font-size: 13px; font-weight: 500; color: rgba(245,242,237,.85);
+  margin-bottom: 5px; display: flex; align-items: center; gap: 6px;
+}
+.fork-tag {
+  font-size: 10px; padding: 2px 8px; border-radius: 10px;
+  font-weight: 400; letter-spacing: .04em;
+}
+.fork-tag.keep { background: rgba(184,224,74,.15); color: var(--lime); }
+.fork-tag.new { background: rgba(255,78,142,.15); color: var(--pink); }
+.fork-btn-desc {
+  font-size: 12px; color: rgba(245,242,237,.4); line-height: 1.6;
+}
+
+/* ── BUNJANG ACRONYM PANEL ── */
+.acronym-panel {
+  display: none;
+  padding: 18px 28px 22px;
+  border-top: 0.5px solid rgba(255,255,255,.07);
+  animation: fadeUp .25s ease both;
+}
+.acronym-panel.visible { display: block; }
+.acronym-hint {
+  font-size: 10px; color: rgba(245,242,237,.35); letter-spacing: .1em;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.acronym-row {
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 6px 0;
+  border-bottom: 0.5px solid rgba(255,255,255,.05);
+}
+.acronym-row:last-child { border-bottom: none; }
+.acr-letter {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px; color: var(--pink);
+  width: 28px; flex-shrink: 0; line-height: 1;
+}
+.acr-word {
+  font-size: 15px; font-weight: 500; color: var(--off-white);
+  flex-shrink: 0; min-width: 88px;
+}
+.acr-meaning {
+  font-size: 12px; color: rgba(245,242,237,.4); font-style: italic;
+}
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  display: flex; align-items: center; gap: 16px;
+  padding: 52px 56px 0;
+  position: relative; z-index: 1;
+}
+.section-divider-label {
+  font-size: 11px; font-weight: 500; letter-spacing: .18em;
+  text-transform: uppercase; color: rgba(245,242,237,.55); white-space: nowrap;
+}
+.section-divider-note {
+  font-size: 11px; color: rgba(245,242,237,.3); white-space: nowrap;
+}
+.section-divider-line { flex: 1; height: 0.5px; background: rgba(255,255,255,.08); }
+
+/* ── SUB CANDIDATES ── */
+.sub-section {
+  padding: 20px 56px 100px;
+  position: relative; z-index: 1;
+}
+.sub-list { max-width: 100%; }
 
 .candidate {
-  display: flex; align-items: center;
-  padding: 20px 0;
-  border-bottom: 0.5px solid rgba(255,255,255,.06);
+  display: flex; align-items: center; gap: 20px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid rgba(255,255,255,.05);
   cursor: pointer;
-  position: relative;
-  overflow: hidden;
+  position: relative; overflow: hidden;
   transition: padding-left .3s cubic-bezier(.4,0,.2,1);
-  gap: 24px;
 }
 .candidate::before {
-  content: '';
-  position: absolute; left: 0; top: 0; bottom: 0; width: 0;
-  background: var(--pink);
-  opacity: .06;
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+  background: var(--pink); opacity: .05;
   transition: width .35s cubic-bezier(.4,0,.2,1);
 }
 .candidate:hover::before, .candidate.open::before { width: 100%; }
-.candidate:hover, .candidate.open { padding-left: 16px; }
+.candidate:hover, .candidate.open { padding-left: 12px; }
 
 .cand-num {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 13px; color: rgba(255,255,255,.15);
-  width: 28px; flex-shrink: 0;
-  transition: color .25s;
+  font-size: 13px; color: rgba(255,255,255,.25);
+  width: 24px; flex-shrink: 0; transition: color .25s;
 }
 .candidate:hover .cand-num, .candidate.open .cand-num { color: var(--pink); }
-
 .cand-name {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(36px, 6vw, 72px);
+  font-size: clamp(32px, 4.5vw, 58px);
   letter-spacing: .04em;
   color: rgba(245,242,237,.5);
-  line-height: 1;
-  transition: color .25s, font-size .25s;
-  flex-shrink: 0;
-}
-.candidate:hover .cand-name, .candidate.open .cand-name {
-  color: var(--off-white);
-}
-
-.cand-sub {
-  font-size: 11px; color: var(--mid); font-style: italic;
-  flex-shrink: 0; padding-top: 4px;
+  line-height: 1; flex-shrink: 0;
   transition: color .25s;
 }
-.candidate:hover .cand-sub, .candidate.open .cand-sub { color: rgba(245,242,237,.5); }
-
+.candidate:hover .cand-name, .candidate.open .cand-name { color: var(--off-white); }
+.cand-sub {
+  font-size: 12px; color: rgba(245,242,237,.35); font-style: italic; flex-shrink: 0;
+  transition: color .25s;
+}
+.candidate:hover .cand-sub, .candidate.open .cand-sub { color: rgba(245,242,237,.55); }
 .cand-spacer { flex: 1; }
-
 .cand-detail {
-  max-width: 340px; text-align: right;
+  max-width: 280px; text-align: right;
   font-size: 12px; color: rgba(245,242,237,.0);
-  line-height: 1.65;
+  line-height: 1.65; flex-shrink: 0;
   transition: color .3s .05s;
-  flex-shrink: 0;
 }
-.candidate:hover .cand-detail, .candidate.open .cand-detail {
-  color: rgba(245,242,237,.45);
-}
-
+.candidate:hover .cand-detail, .candidate.open .cand-detail { color: rgba(245,242,237,.45); }
 .cand-arrow {
-  width: 28px; height: 28px; flex-shrink: 0;
-  border: 0.5px solid rgba(255,255,255,.12); border-radius: 50%;
+  width: 24px; height: 24px; flex-shrink: 0;
+  border: 0.5px solid rgba(255,255,255,.1); border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   transition: border-color .25s, transform .3s;
 }
 .candidate:hover .cand-arrow { border-color: rgba(255,78,142,.4); }
 .candidate.open .cand-arrow { transform: rotate(45deg); border-color: var(--pink); }
-.cand-arrow svg { width: 10px; height: 10px; }
+.cand-arrow svg { width: 9px; height: 9px; }
 
-/* expanded pros/cons */
 .cand-expand {
   max-height: 0; overflow: hidden;
   transition: max-height .4s cubic-bezier(.4,0,.2,1);
-  padding-left: 52px;
+  padding-left: 44px;
 }
-.cand-expand.open { max-height: 200px; }
+.cand-expand.open { max-height: 180px; }
 .cand-expand-inner {
-  padding: 12px 0 20px;
-  display: flex; gap: 32px;
-  border-top: 0.5px solid rgba(255,255,255,.05);
+  padding: 10px 0 18px;
+  display: flex; gap: 28px;
+  border-top: 0.5px solid rgba(255,255,255,.04);
 }
-.expand-col { display: flex; flex-direction: column; gap: 4px; }
-.expand-label { font-size: 9px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mid); margin-bottom: 6px; }
-.expand-item { font-size: 11px; line-height: 1.6; padding-left: 12px; position: relative; }
-.expand-item::before { content: ''; position: absolute; left: 0; top: 6px; width: 4px; height: 4px; border-radius: 50%; }
-.expand-item.pro { color: rgba(245,242,237,.7); }
-.expand-item.pro::before { background: var(--lime); }
-.expand-item.con { color: rgba(138,134,128,.7); }
-.expand-item.con::before { background: var(--pink); opacity: .6; }
+.expand-col { display: flex; flex-direction: column; gap: 3px; }
 
-/* ── FOOTER ── */
+/* FOOTER */
 footer {
   position: relative; z-index: 1;
-  padding: 24px 48px;
+  padding: 20px 56px;
   border-top: 0.5px solid rgba(255,255,255,.06);
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex; justify-content: space-between;
 }
-.footer-left { font-size: 10px; color: var(--mid); letter-spacing: .08em; }
-.footer-right { font-size: 10px; color: rgba(138,134,128,.4); }
+.footer-left { font-size: 11px; color: rgba(245,242,237,.4); letter-spacing: .08em; }
+.footer-right { font-size: 11px; color: rgba(138,134,128,.35); }
 
-/* ── ANIMATIONS ── */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.hero > * { animation: fadeUp .7s ease both; }
-.eyebrow { animation-delay: .1s; }
-.bunjang-wrap { animation-delay: .25s; }
-.tagline-wrap { animation-delay: .4s; }
-.hint-text { animation-delay: .55s; }
+.top-card { animation: fadeUp .6s ease both; }
+.top-card:nth-child(1) { animation-delay: .1s; }
+.top-card:nth-child(2) { animation-delay: .18s; }
+.top-card:nth-child(3) { animation-delay: .26s; }
 .candidate { animation: fadeUp .5s ease both; }
 </style>
 </head>
 <body>
 
-<section class="hero">
+<header class="page-header">
   <div class="eyebrow">Bunjang Global · Rebranding 2026 · 서비스명 검토</div>
+  <div class="header-badge">내부 검토용 — 미공개</div>
+</header>
 
-  <div class="bunjang-wrap" id="bunjangWrap">
-    <div class="b-letter" data-full="Buy" data-letter="B">B<span class="tooltip">Buy</span></div>
-    <div class="b-letter" data-full="Unique" data-letter="U">U<span class="tooltip">Unique</span></div>
-    <div class="b-letter" data-full="Niche," data-letter="N">N<span class="tooltip">Niche,</span></div>
-    <div class="b-letter" data-full="Just" data-letter="J">J<span class="tooltip">Just</span></div>
-    <div class="b-letter" data-full="Acquire" data-letter="A">A<span class="tooltip">Acquire</span></div>
-    <div class="b-letter" data-full="New" data-letter="N">N<span class="tooltip">New</span></div>
-    <div class="b-letter" data-full="Grails" data-letter="G">G<span class="tooltip">Grails</span></div>
+<!-- ── TOP 3 ── -->
+<section class="top3-section">
+  <div class="top3-label">최상위 검토 3안</div>
+  <div class="top3-grid">
+
+    <!-- BUNJANG GLOBAL -->
+    <div class="top-card bunjang-card" id="bjCard">
+      <div class="top-card-header" onclick="toggleTopCard('bjCard')">
+        <div class="tc-num">Option 01</div>
+        <div class="tc-name">BUNJANG</div>
+        <div class="tc-sub">현행 유지 — 두 가지 방향</div>
+      </div>
+
+      <!-- 두 갈래 분기 -->
+      <div class="fork-wrap">
+        <div class="fork-divider-label">방향 선택</div>
+
+        <div class="fork-btn" id="forkKeep" onclick="selectFork('keep', event)">
+          <div class="fork-btn-title">
+            고유명사 유지
+            <span class="fork-tag keep">현행</span>
+          </div>
+          <div class="fork-btn-desc">번개장터 기반 인지 자산 그대로 레버리지. "your K-friend" 태그라인으로 포지셔닝 보완.</div>
+        </div>
+
+        <div class="fork-btn" id="forkNew" onclick="selectFork('new', event)">
+          <div class="fork-btn-title">
+            새로운 의미 부여
+            <span class="fork-tag new">제안</span>
+          </div>
+          <div class="fork-btn-desc">이름은 유지하되 K-컬처 컬렉터 언어로 재해석. 각 글자에 새로운 뜻을 얹는다.</div>
+        </div>
+      </div>
+
+      <!-- 신규 의미 패널 -->
+      <div class="acronym-panel" id="acronymPanel">
+        <div class="acronym-hint">B·U·N·J·A·N·G 의 새로운 뜻</div>
+        <div class="acronym-row">
+          <div class="acr-letter">B</div>
+          <div class="acr-word">Buy</div>
+          <div class="acr-meaning">구매하다</div>
+        </div>
+        <div class="acronym-row">
+          <div class="acr-letter">U</div>
+          <div class="acr-word">Unique</div>
+          <div class="acr-meaning">희귀하고 독보적인</div>
+        </div>
+        <div class="acronym-row">
+          <div class="acr-letter">N</div>
+          <div class="acr-word">Niche,</div>
+          <div class="acr-meaning">틈새의, 나만 아는</div>
+        </div>
+        <div class="acronym-row">
+          <div class="acr-letter">J</div>
+          <div class="acr-word">Just</div>
+          <div class="acr-meaning">바로 지금</div>
+        </div>
+        <div class="acronym-row">
+          <div class="acr-letter">A</div>
+          <div class="acr-word">Acquire</div>
+          <div class="acr-meaning">손에 넣다</div>
+        </div>
+        <div class="acronym-row">
+          <div class="acr-letter">N</div>
+          <div class="acr-word">New</div>
+          <div class="acr-meaning">새로운</div>
+        </div>
+        <div class="acronym-row">
+          <div class="acr-letter">G</div>
+          <div class="acr-word">Grails</div>
+          <div class="acr-meaning">성배 — 팬덤이 부르는 최고 희귀 매물</div>
+        </div>
+      </div>
+
+      <div class="top-card-body" id="bjBody">
+        <div class="top-card-body-inner">
+          <div>
+            <div class="expand-label">득</div>
+            <div class="expand-item pro">기존 인지 레버리지 + SEO 연속성</div>
+            <div class="expand-item pro">K-origin 진정성 자산 유지</div>
+            <div class="expand-item pro">실행 리스크 최소 — 앱 타임라인 준수</div>
+            <div class="expand-item pro">새 의미 부여로 포지셔닝 재정의 가능</div>
+          </div>
+          <div>
+            <div class="expand-label">실</div>
+            <div class="expand-item con">발음 편의성 낮음 (번장/분장)</div>
+            <div class="expand-item con">중고 플랫폼 이미지 탈피 어려움</div>
+            <div class="expand-item con">포지셔닝 선명도 제한</div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 28px 20px; text-align:right">
+        <span onclick="toggleTopCard('bjCard')" style="font-size:10px;color:var(--mid);cursor:pointer;letter-spacing:.06em;text-transform:uppercase">득/실 보기 ↓</span>
+      </div>
+    </div>
+
+    <!-- BIA KIM -->
+    <div class="top-card" id="biaCard" onclick="toggleTopCard('biaCard')">
+      <div class="top-card-header">
+        <div class="tc-num">Option 02</div>
+        <div class="tc-name">BIA KIM</div>
+        <div class="tc-sub">bia(최애) + KIM(한국 성씨)<br>페르소나 일원화</div>
+      </div>
+      <div class="tc-desc">K-팬덤 자생 언어에서 출발. 페르소나와 서비스명이 하나로 통합되는 구조. "My BIA is KIM" 캠페인 언어로 자연 확장 가능.</div>
+      <div class="top-card-body" id="biaBody">
+        <div class="top-card-body-inner">
+          <div>
+            <div class="expand-label">득</div>
+            <div class="expand-item pro">"이미 아는 느낌" 진입 친밀감</div>
+            <div class="expand-item pro">페르소나·서비스명 일원화</div>
+            <div class="expand-item pro">"My BIA is KIM" 캠페인 확장</div>
+          </div>
+          <div>
+            <div class="expand-label">실</div>
+            <div class="expand-item con">사람 이름으로 읽혀 플랫폼 인식 약화</div>
+            <div class="expand-item con">비KPOP 확장성 제한</div>
+            <div class="expand-item con">기존 인지 자산 리셋 필요</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KBIA -->
+    <div class="top-card" id="kbiaCard" onclick="toggleTopCard('kbiaCard')">
+      <div class="top-card-header">
+        <div class="tc-num">Option 03</div>
+        <div class="tc-name">KBIA</div>
+        <div class="tc-sub">K + BIA 압축 · 이니셜 구조<br>서비스명과 페르소나 분리 가능</div>
+      </div>
+      <div class="tc-desc">"K-culture의 최애"를 네 글자로 압축. 이니셜 구조라 로고·타이포 설계에 유리. 글로벌 포지셔닝 자유도 최대.</div>
+      <div class="top-card-body" id="kbiaBody">
+        <div class="top-card-body-inner">
+          <div>
+            <div class="expand-label">득</div>
+            <div class="expand-item pro">플랫폼명으로 명확히 읽힘</div>
+            <div class="expand-item pro">글로벌 포지셔닝 자유도 높음</div>
+            <div class="expand-item pro">상표 등록 가능성 유리</div>
+          </div>
+          <div>
+            <div class="expand-label">실</div>
+            <div class="expand-item con">기존 인지 자산 리셋</div>
+            <div class="expand-item con">SEO 기간 소요</div>
+            <div class="expand-item con">한국 진정성 약화 가능</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
-
-  <div class="tagline-wrap">
-    <div class="tagline" id="tagline">현행 유지 — 이름에 새로운 의미를 얹다</div>
-  </div>
-
-  <div class="hint-text" id="hintText">각 글자에 hover</div>
-
-  <div class="divider"></div>
 </section>
 
-<section class="candidates-section">
-  <div class="section-label">후보 네이밍</div>
-  <div class="candidates-list" id="candidatesList">
+<!-- ── SUB CANDIDATES ── -->
+<div class="section-divider">
+  <div class="section-divider-label">서브 후보</div>
+  <div class="section-divider-note">클릭하면 상세 확인</div>
+  <div class="section-divider-line"></div>
+</div>
+
+<section class="sub-section">
+  <div class="sub-list">
 
     <div class="candidate" onclick="toggleCand(this)">
       <div class="cand-num">01</div>
-      <div class="cand-name">BIA KIM</div>
-      <div class="cand-sub">bia(최애) + KIM(한국 성씨)</div>
-      <div class="cand-spacer"></div>
-      <div class="cand-detail">K-팬덤 자생 언어에서 출발.<br>페르소나와 서비스명이 하나로.</div>
-      <div class="cand-arrow"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 2L8 8M8 2L2 8"/></svg></div>
-    </div>
-    <div class="cand-expand">
-      <div class="cand-expand-inner">
-        <div class="expand-col">
-          <div class="expand-label">득</div>
-          <div class="expand-item pro">"이미 아는 느낌" 진입 친밀감</div>
-          <div class="expand-item pro">페르소나·서비스명 일원화</div>
-          <div class="expand-item pro">"My BIA is KIM" 캠페인 확장</div>
-        </div>
-        <div class="expand-col">
-          <div class="expand-label">실</div>
-          <div class="expand-item con">사람 이름으로 읽혀 플랫폼 인식 약화</div>
-          <div class="expand-item con">비KPOP 확장성 제한</div>
-          <div class="expand-item con">기존 인지 자산 리셋 필요</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="candidate" onclick="toggleCand(this)">
-      <div class="cand-num">02</div>
-      <div class="cand-name">KBIA</div>
-      <div class="cand-sub">K + BIA 압축 · 이니셜 구조</div>
-      <div class="cand-spacer"></div>
-      <div class="cand-detail">K-culture의 최애를 네 글자로.<br>로고·타이포 설계에 유리.</div>
-      <div class="cand-arrow"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 2L8 8M8 2L2 8"/></svg></div>
-    </div>
-    <div class="cand-expand">
-      <div class="cand-expand-inner">
-        <div class="expand-col">
-          <div class="expand-label">득</div>
-          <div class="expand-item pro">플랫폼명으로 명확히 읽힘</div>
-          <div class="expand-item pro">글로벌 포지셔닝 자유도 높음</div>
-          <div class="expand-item pro">상표 등록 가능성 유리</div>
-        </div>
-        <div class="expand-col">
-          <div class="expand-label">실</div>
-          <div class="expand-item con">기존 인지 자산 리셋</div>
-          <div class="expand-item con">SEO 기간 소요</div>
-          <div class="expand-item con">한국 진정성 약화 가능</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="candidate" onclick="toggleCand(this)">
-      <div class="cand-num">03</div>
       <div class="cand-name">KORA</div>
       <div class="cand-sub">K(orean) + ORA(feel · explore)</div>
       <div class="cand-spacer"></div>
-      <div class="cand-detail">Korea 정체성을 이름 자체로 체화.<br>전 카테고리 확장 가능.</div>
+      <div class="cand-detail">Korea 정체성을 이름 자체로.<br>전 카테고리 확장 가능.</div>
       <div class="cand-arrow"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 2L8 8M8 2L2 8"/></svg></div>
     </div>
     <div class="cand-expand">
@@ -344,7 +493,6 @@ footer {
           <div class="expand-label">득</div>
           <div class="expand-item pro">Korea 정체성 이름으로 직결</div>
           <div class="expand-item pro">전 카테고리 확장성 높음</div>
-          <div class="expand-item pro">"Go to KORA" 자연 확장</div>
         </div>
         <div class="expand-col">
           <div class="expand-label">실</div>
@@ -355,7 +503,7 @@ footer {
     </div>
 
     <div class="candidate" onclick="toggleCand(this)">
-      <div class="cand-num">04</div>
+      <div class="cand-num">02</div>
       <div class="cand-name">KAVORITE</div>
       <div class="cand-sub">K + Favorite · 한국 최애 취향</div>
       <div class="cand-spacer"></div>
@@ -368,7 +516,6 @@ footer {
           <div class="expand-label">득</div>
           <div class="expand-item pro">취향 탐색가 정서와 정합</div>
           <div class="expand-item pro">KPOP·비KPOP 모두 소구</div>
-          <div class="expand-item pro">발음·기억 용이</div>
         </div>
         <div class="expand-col">
           <div class="expand-label">실</div>
@@ -379,11 +526,11 @@ footer {
     </div>
 
     <div class="candidate" onclick="toggleCand(this)">
-      <div class="cand-num">05</div>
+      <div class="cand-num">03</div>
       <div class="cand-name">KOLLECT</div>
       <div class="cand-sub">K + Collect · K-컬처 수집</div>
       <div class="cand-spacer"></div>
-      <div class="cand-detail">수집이라는 행동을 이름으로 직결.<br>"KOLLECT what you love."</div>
+      <div class="cand-detail">수집이라는 행동을 이름으로.<br>"KOLLECT what you love."</div>
       <div class="cand-arrow"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 2L8 8M8 2L2 8"/></svg></div>
     </div>
     <div class="cand-expand">
@@ -392,7 +539,6 @@ footer {
           <div class="expand-label">득</div>
           <div class="expand-item pro">컬렉터 타겟 USP 직결</div>
           <div class="expand-item pro">K-origin 시그널 명확</div>
-          <div class="expand-item pro">발음·스펠링 직관적</div>
         </div>
         <div class="expand-col">
           <div class="expand-label">실</div>
@@ -403,19 +549,18 @@ footer {
     </div>
 
     <div class="candidate" onclick="toggleCand(this)">
-      <div class="cand-num">06</div>
+      <div class="cand-num">04</div>
       <div class="cand-name">KONNECT</div>
       <div class="cand-sub">K + Connect · 한국과의 직접 연결</div>
       <div class="cand-spacer"></div>
-      <div class="cand-detail">한국 로컬 셀러와 직접 연결.<br>핵심 포지셔닝을 이름으로.</div>
+      <div class="cand-detail">직항 USP를 이름으로 체화.<br>플랫폼 신뢰감 높음.</div>
       <div class="cand-arrow"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 2L8 8M8 2L2 8"/></svg></div>
     </div>
     <div class="cand-expand">
       <div class="cand-expand-inner">
         <div class="expand-col">
           <div class="expand-label">득</div>
-          <div class="expand-item pro">핵심 포지셔닝 직결 (직항 USP)</div>
-          <div class="expand-item pro">플랫폼 신뢰감 높음</div>
+          <div class="expand-item pro">핵심 포지셔닝 직결</div>
           <div class="expand-item pro">전 카테고리 확장 가능</div>
         </div>
         <div class="expand-col">
@@ -427,7 +572,7 @@ footer {
     </div>
 
     <div class="candidate" onclick="toggleCand(this)">
-      <div class="cand-num">07</div>
+      <div class="cand-num">05</div>
       <div class="cand-name">POCHA</div>
       <div class="cand-sub">포장마차 · 한국 로컬 감성</div>
       <div class="cand-spacer"></div>
@@ -450,7 +595,7 @@ footer {
     </div>
 
     <div class="candidate" onclick="toggleCand(this)">
-      <div class="cand-num">08</div>
+      <div class="cand-num">06</div>
       <div class="cand-name">FINDIT</div>
       <div class="cand-sub">발견 · 탐색 = 핵심 USP 직결</div>
       <div class="cand-spacer"></div>
@@ -463,7 +608,6 @@ footer {
           <div class="expand-label">득</div>
           <div class="expand-item pro">USP를 이름으로 직접 체화</div>
           <div class="expand-item pro">비KPOP 확장성 매우 높음</div>
-          <div class="expand-item pro">발음·기억 용이</div>
         </div>
         <div class="expand-col">
           <div class="expand-label">실</div>
@@ -474,7 +618,7 @@ footer {
     </div>
 
     <div class="candidate" onclick="toggleCand(this)">
-      <div class="cand-num">09</div>
+      <div class="cand-num">07</div>
       <div class="cand-name">FANCAKE</div>
       <div class="cand-sub">Fan + Pancake(간편함) + K 내포</div>
       <div class="cand-spacer"></div>
@@ -505,36 +649,50 @@ footer {
 </footer>
 
 <script>
-const letters = document.querySelectorAll('.b-letter');
-const hint = document.getElementById('hintText');
-let hintHidden = false;
+// TOP CARD 토글 (BUNJANG 제외 — 분기 클릭 처리 별도)
+function toggleTopCard(id) {
+  const card = document.getElementById(id);
+  const body = document.getElementById(id.replace('Card','Body'));
+  if (!body) return;
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.top-card').forEach(c => c.classList.remove('open'));
+  document.querySelectorAll('.top-card-body').forEach(b => b.classList.remove('open'));
+  if (!isOpen) { card.classList.add('open'); body.classList.add('open'); }
+}
 
-letters.forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    el.classList.add('active');
-    if (!hintHidden) { hint.classList.add('hidden'); hintHidden = true; }
-  });
-  el.addEventListener('mouseleave', () => {
-    el.classList.remove('active');
-  });
-});
+// BUNJANG 두 갈래 분기
+function selectFork(type, e) {
+  e.stopPropagation();
+  const keepBtn = document.getElementById('forkKeep');
+  const newBtn = document.getElementById('forkNew');
+  const panel = document.getElementById('acronymPanel');
 
-// stagger candidate animations
-const candidates = document.querySelectorAll('.candidate');
-candidates.forEach((c, i) => {
-  c.style.animationDelay = (0.05 * i + 0.3) + 's';
-});
+  if (type === 'new') {
+    const isActive = newBtn.classList.contains('active');
+    keepBtn.classList.remove('active');
+    newBtn.classList.toggle('active', !isActive);
+    panel.classList.toggle('visible', !isActive);
+  } else {
+    const isActive = keepBtn.classList.contains('active');
+    newBtn.classList.remove('active');
+    panel.classList.remove('visible');
+    keepBtn.classList.toggle('active', !isActive);
+  }
+}
 
+// SUB CANDIDATES
 function toggleCand(el) {
   const expand = el.nextElementSibling;
   const isOpen = el.classList.contains('open');
   document.querySelectorAll('.candidate').forEach(c => c.classList.remove('open'));
   document.querySelectorAll('.cand-expand').forEach(e => e.classList.remove('open'));
-  if (!isOpen) {
-    el.classList.add('open');
-    expand.classList.add('open');
-  }
+  if (!isOpen) { el.classList.add('open'); expand.classList.add('open'); }
 }
+
+// stagger
+document.querySelectorAll('.candidate').forEach((c, i) => {
+  c.style.animationDelay = (0.04 * i + 0.2) + 's';
+});
 </script>
 </body>
 </html>
